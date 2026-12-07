@@ -254,7 +254,7 @@ open class ScrollEdgeBarController: UIViewController {
         let topInset: CGFloat
         if let topBarView {
             if topBarView.window != nil {
-                let frame = topBarView.convert(topBarView.bounds, to: nil)
+                let frame = topBarView.convert(topBarView.bounds, to: view)
                 topInset = frame.maxY > 0 ? frame.maxY : estimatedTopBarHeight
             } else {
                 topInset = estimatedTopBarHeight
@@ -267,7 +267,7 @@ open class ScrollEdgeBarController: UIViewController {
         let bottomInset: CGFloat
         if let bottomBarView {
             if bottomBarView.window != nil {
-                let frame = bottomBarView.convert(bottomBarView.bounds, to: nil)
+                let frame = bottomBarView.convert(bottomBarView.bounds, to: view)
                 bottomInset = frame.minY < windowHeight ? windowHeight - frame.minY : estimatedBottomBarHeight
             } else {
                 bottomInset = estimatedBottomBarHeight
